@@ -1,4 +1,5 @@
 const grid = document.getElementById('projectGrid');
+const API_BASE = 'https://roshini-portfolio-0fuq.onrender.com';
 const filters = document.getElementById('filters');
 let projects = [];
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -52,7 +53,7 @@ filters.addEventListener('click', e => {
   render(t === 'All' ? projects : projects.filter(p => (p.tech || []).includes(t)));
 });
 
-fetch('/api/projects')
+fetch(`${API_BASE}/api/projects`)
   .then(r => { if (!r.ok) throw new Error(); return r.json(); })
   .then(data => { projects = data; renderFilters(); render(projects); })
   .catch(() => { grid.innerHTML = '<p class="muted">Could not load projects right now.</p>'; });
@@ -62,7 +63,7 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   const status = document.getElementById('formStatus');
   status.textContent = 'Sending…';
   try {
-    const res = await fetch('/api/contact', {
+    const res = await fetch(`${API_BASE}/api/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
