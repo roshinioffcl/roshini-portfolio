@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Portfolio stylesheet (v3)
+   tokens → base → layout → nav → hero → buttons → chips → social →
+   cards → forms → footer → utilities → responsive → motion
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap");
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  /* Color: rosy paper, deep plum-ink, cinnamon rose, one teal highlight */
+  --bg: #f6f2f1;
+  --fg: #241a1c;
+  --muted: #6a5b5d;
+  --card: #ffffff;
+  --border: #e6dcdb;
+  --accent: #AA5F5E;            /* cinnamon rose: fills, buttons, borders */
+  --accent-text: #9a5150;       /* slightly deeper rose for small text (AA contrast) */
+  --accent-fg: #ffffff;
+  --accent-2: #1f6f6b;          /* teal, used only to mark "featured" */
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --nav-bg: color-mix(in srgb, var(--bg) 84%, transparent);
+
+  /* Shape & spacing */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3.5rem;
+  --gutter: 1.25rem;
+  --content-w: 920px;
+  --nav-w: 1100px;
+  --nav-h: 72px;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171112;
+    --fg: #f3e9e8;
+    --muted: #b3a2a3;
+    --card: #201718;
+    --border: #382a2b;
+    --accent: #d98a89;          /* lighter cinnamon rose for dark backgrounds */
+    --accent-text: #d98a89;
+    --accent-fg: #171112;
+    --accent-2: #5A3D4A;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+button, input, textarea { font: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 700;
+}
+
+p { text-wrap: pretty; }
+section p { max-width: 65ch; }
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+::selection { background: var(--accent-soft); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 2b. Page background ---------- */
+
+/* A faint dot grid that fades out toward the bottom of the screen.
+   Sits behind everything and never blocks clicks. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--fg) 16%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+}
+
+@media print {
+  body::before { display: none; }
+}
+
+/* ---------- 3. Layout ---------- */
+
+main,
+.nav,
+footer {
+  width: 100%;
+  max-width: var(--content-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+section {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- 4. Navigation ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  max-width: var(--nav-w);
+  min-height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: var(--space-2);
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent-text); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+/* Underline grows from the left on hover: answers the pointer */
+.nav-links a:not(.nav-resume)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+
+.nav-links a:not(.nav-resume):hover { color: var(--fg); }
+.nav-links a:not(.nav-resume):hover::after { transform: scaleX(1); }
+
+.nav-links .nav-resume,
+.nav-resume {
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: .55rem 1.05rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+.nav-links .nav-resume:hover,
+.nav-resume:hover {
+  color: var(--accent-fg);
+  opacity: .85;
+}
+
+/* ---------- 5. Hero ---------- */
+
+.hero {
+  border-top: none;
+  padding-block: 5.5rem 4.5rem;
+}
+
+.hero h1 {
+  margin: .25rem 0 .5rem;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+/* ---------- 6. Buttons ---------- */
+
+.btn,
+.project-btn {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.btn {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid transparent;
+  padding: .75rem 1.5rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.btn:hover { opacity: .88; }
+.btn:active,
+.project-btn:active { transform: translateY(1px); }
+
+.project-btn {
+  padding: .5rem .95rem;
+  border-radius: var(--radius-sm);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.project-btn.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.project-btn.secondary {
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.project-btn:hover { opacity: .85; }
+.project-btn.secondary:hover { border-color: var(--accent); opacity: 1; }
+
+/* ---------- 7. Chips & skills ---------- */
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.chips li,
+.chips button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  padding: .3rem .85rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.chips button { cursor: pointer; }
+.chips button:hover { border-color: var(--accent); }
+
+.chips button.active,
+.chips button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.skill-category { margin-top: 2rem; }
+
+.skill-category h3 {
+  margin: 0 0 .75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.skill-category .chips { gap: 10px; }
+
+/* ---------- 8. Social links ---------- */
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: var(--space-3);
+}
+
+.social-links a {
+  display: inline-block;
+  padding: .6rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.social-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* ---------- 9. Project cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: var(--space-2);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  overflow: hidden;
+  padding: 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .96rem;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Featured = teal bar on top. The only place the second color appears. */
+.featured {
+  border-top: 3px solid var(--accent-2);
+}
+
+.featured-label {
+  display: inline-block;
+  width: fit-content;
+  color: var(--accent-2);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.project-content { flex: 1; }
+
+.card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: .6rem 0;
+}
+
+.card .tags span {
+  background: var(--accent-soft);
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  color: var(--fg);
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+.card .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: .75rem;
+}
+
+.card .links a:not(.project-btn) {
+  color: var(--accent-text);
+  font-size: .92rem;
+  font-weight: 500;
+}
+
+/* ---------- 10. Forms ---------- */
+
+form {
+  display: grid;
+  gap: .9rem;
+  max-width: 500px;
+}
+
+label { font-size: .9rem; font-weight: 600; }
+
+input,
+textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+textarea { resize: vertical; min-height: 8rem; }
+
+input::placeholder,
+textarea::placeholder { color: var(--muted); opacity: .75; }
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ---------- 11. Footer ---------- */
+
+footer {
+  padding-block: 2.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------- 12. Utilities ---------- */
+
+.muted { color: var(--muted); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 20;
+  padding: .6rem 1rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus { top: .75rem; }
+
+/* ---------- 13. Responsive ---------- */
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 1rem;
+    --nav-h: 108px;
+  }
+
+  body { font-size: 1rem; }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+
+  .nav-links a { font-size: .85rem; }
+
+  .hero { padding-block: 3.5rem 2.5rem; }
+  .hero h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+  .lead { font-size: 1.08rem; }
+
+  section { padding-block: 2.75rem; }
+
+  .grid { grid-template-columns: 1fr; }
+  form { max-width: 100%; }
+  .social-links a { padding: .55rem .9rem; }
+}
+
+/* ---------- 14. Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* One deliberate moment: the hero eases in on load. */
+  .hero { animation: hero-in .6s ease-out both; }
+
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+}

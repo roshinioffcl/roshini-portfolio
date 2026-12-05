@@ -1,0 +1,34 @@
+
+[
+  {
+    "id": "researchpilot-ai",
+    "title": "ResearchPilot AI",
+    "description": "A full-stack AI research assistant that lets users upload research PDFs and ask natural-language questions to receive context-aware answers using Retrieval-Augmented Generation.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Gemini API",
+      "RAG"
+    ],
+    "liveUrl": "https://research-pilot-ai-alpha.vercel.app/",
+    "repoUrl": "https://github.com/roshinioffcl/ResearchPilot-AI",
+    "featured": true
+  },
+  {
+    "id": "floppy-bird",
+    "title": "Floppy Bird",
+    "description": "A browser-based arcade game built with HTML5 Canvas and JavaScript, featuring gravity-based movement, procedural pipe generation, collision detection, scoring, and persistent high scores using LocalStorage.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Canvas API",
+      "LocalStorage"
+    ],
+    "liveUrl": "https://roshinioffcl.github.io/floppy-bird/",
+    "repoUrl": "https://github.com/roshinioffcl/floppy-bird",
+    "featured": false
+  }
+]
